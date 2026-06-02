@@ -1,0 +1,1 @@
+This is the first javascript foundation project. It is from scratch and will be about a rock paper scissor game

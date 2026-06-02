@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Rock Paper Scissor Game</title>
+</head>
+<body>
+    <script>
+        console.log("Hello World!")
+
+        function getComputerChoice() {
+            let randomNum = Math.round(Math.random()*3)
+            let randomChoice = ""
+            if (randomNum==0) {
+                randomChoice = "rock"
+            }
+            else if (randomNum == 1) {
+                randomChoice = "paper"
+            }
+            else {
+                randomChoice = "scissors"
+            }
+            return (randomChoice)
+        }
+
+        function getHumanChoice() {
+            let humanChoice = prompt(`Game ${counter+1}: What is your pick?"`)
+            return (humanChoice)
+        }
+        
+        function playGame() {
+            function playRound(initialHumanChoice, computerChoice) {
+                    const humanChoice = initialHumanChoice.toLowerCase();
+                    if (humanChoice == "rock") {
+                        if (computerChoice == "paper") {
+                            console.log("You lose! Paper beats Rock.")
+                            computerScore++;
+                        }
+                        else if (computerChoice == "scissors") {
+                            console.log("You win! Rock beats Scissors.")
+                            humanScore++;
+                        }
+                        else {
+                            console.log("Draw!")
+                        }
+                    }
+                    else if(humanChoice == "paper") {
+                        if (computerChoice == "scissors") {
+                            console.log("You lose! Scissors beats Paper.")
+                            computerScore++;
+                        }
+                        else if (computerChoice == "rock") {
+                            console.log("You win! Paper beats Rock.")
+                            humanScore++;
+                        }
+                        else {
+                            console.log("Draw!")
+                        }
+                    }
+                    else {
+                        if (computerChoice == "rock") {
+                            console.log("You lose! Rock beats Scissors.")
+                            computerScore++;
+                        }
+                        else if (computerChoice == "paper") {
+                            console.log("You win! Scissors beats Paper.")
+                            humanScore++;
+                        }
+                        else {
+                            console.log("Draw!")
+                        }
+                    }
+                }
+
+            let humanScore = 0
+            let computerScore = 0
+
+            
+            
+        
+            while (counter!=5) {
+                let humanSelection = getHumanChoice()
+                let computerSelection = getComputerChoice()
+                playRound(humanSelection, computerSelection)
+                counter++;
+            }
+            if (humanScore>computerScore) {
+                console.log("YOU WON!")
+                console.log("Your score: "+humanScore)                   
+                console.log("Computer score: "+computerScore)
+
+            }
+            else if (humanScore<computerScore) {
+                console.log("YOU LOST!")
+                console.log("Your score: "+humanScore)                   
+                console.log("Computer score: "+computerScore)
+            }
+            else {
+                console.log("DRAW!")
+                console.log("Your score: "+humanScore)                   
+                console.log("Computer score: "+computerScore)
+            }
+        }
+        
+        let counter = 0;
+        playGame()
+        
+      
+        
+    </script>
+</body>
+</html>
