@@ -6,8 +6,29 @@
     <title>Home Rock Paper Scissor Game</title>
 </head>
 <body>
+    <ul>
+        <button id="rock" value="rock">
+            Rock
+        </button>
+        <button id="paper" value="paper">
+            Paper
+        </button>
+        <button id="scissors" value="scissors">
+            Scissors
+        </button>
+    </ul>
+   
     <script>
         console.log("Hello World!")
+
+        const buttons = document.querySelectorAll("button");
+        const rockButton = document.querySelector("#rock");
+        const paperButton = document.querySelector("#paper");
+        const scissorsButton = document.querySelector("#scissors");
+
+        buttons.forEach( button => {
+            button.addEventListener("click", playRound(button.value, getComputerChoice))
+        });
 
         function getComputerChoice() {
             let randomNum = Math.round(Math.random()*3)
@@ -79,12 +100,14 @@
             
             
         
-            while (counter!=5) {
-                let humanSelection = getHumanChoice()
-                let computerSelection = getComputerChoice()
-                playRound(humanSelection, computerSelection)
-                counter++;
-            }
+            // while (counter!=5) {
+            //     let humanSelection = getHumanChoice()
+            //     let computerSelection = getComputerChoice()
+            //     playRound(humanSelection, computerSelection)
+            //     counter++;
+            // }
+
+
             if (humanScore>computerScore) {
                 console.log("YOU WON!")
                 console.log("Your score: "+humanScore)                   
