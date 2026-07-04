@@ -4,26 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Rock Paper Scissor Game</title>
+    <style>
+       div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+       }
+
+       #mainScoresDiv {
+        justify-content: space-evenly;
+       }
+
+       .subScoresDiv {
+        flex-direction: column;
+       }
+
+       #againButton {
+        visibility: hidden;
+       }
+    </style>
 </head>
 <body>
-        <button id="rock" value="rock">
+    <div>
+        <h3>SCORE</h3>
+    </div>
+    <div id="mainScoresDiv">
+        <div class="subScoresDiv">
+            <p>You</p>
+            <p id="userScore"></p>
+        </div>
+        <div class="subScoresDiv">
+            <p>Computer</p>
+            <p id="computerScore"></p>
+        </div>
+    </div>
+    
+    <div id="choices">
+        <button class="choiceButton" id="rock" value="rock">
             Rock
         </button>
-        <button id="paper" value="paper">
+        <button class="choiceButton" id="paper" value="paper">
             Paper
         </button>
-        <button id="scissors" value="scissors">
+        <button class="choiceButton" id="scissors" value="scissors">
             Scissors
         </button>
+    </div>
+    <div>
+        Result:
+    </div>
+    <div>
+        <h3 id="resultDiv">
+
+        </h3>
+    </div>
+    <div>
+        <button id="againButton">
+            Play again
+        </button>
+    </div>
+
+   
         
     <script>
         console.log("Hello World!")
 
-        const buttons = document.querySelectorAll("button");
-        const rockButton = document.querySelector("#rock");
-        const paperButton = document.querySelector("#paper");
-        const scissorsButton = document.querySelector("#scissors");
-
+        
+        
         function getComputerChoice() {
             let randomNum = Math.round(Math.random()*3)
             let randomChoice = ""
@@ -39,90 +86,117 @@
             return (randomChoice)
         }
 
-        function getHumanChoice() {
-            let humanChoice = prompt(`Game ${counter+1}: What is your pick?"`)
-            return (humanChoice)
-        }
         
         function playGame() {
-            function playRound(initialHumanChoice, computerChoice) {
-                rockButton.addEventListener("click", playRound(rockButton.nodeValue, computerSelection) );
+            humanScore = 0
+            computerScore = 0
+            userScores.textContent = humanScore;
+            compScores.textContent = computerScore;
+            results.textContent = "";
+            restart.style.visibility = "hidden"; 
+            buttons.forEach((button) => {
+                button.style.display = "block";
+            });
 
-                    const humanChoice = initialHumanChoice.toLowerCase();
-                    if (humanChoice == "rock") {
-                        if (computerChoice == "paper") {
-                            console.log("You lose! Paper beats Rock.")
-                            computerScore++;
-                        }
-                        else if (computerChoice == "scissors") {
-                            console.log("You win! Rock beats Scissors.")
-                            humanScore++;
-                        }
-                        else {
-                            console.log("Draw!")
-                        }
+           console.log(humanScore);
+           console.log(computerScore);
+
+          
+        }
+        function playRound(initialHumanChoice, computerChoice) {
+                console.log(humanScore);
+                console.log(computerScore);
+                const humanChoice = initialHumanChoice;
+                if (humanChoice == "rock") {
+                    if (computerChoice == "paper") {
+                        results.textContent = "You lose! Paper beats Rock.";
+                        computerScore++;
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
                     }
-                    else if(humanChoice == "paper") {
-                        if (computerChoice == "scissors") {
-                            console.log("You lose! Scissors beats Paper.")
-                            computerScore++;
-                        }
-                        else if (computerChoice == "rock") {
-                            console.log("You win! Paper beats Rock.")
-                            humanScore++;
-                        }
-                        else {
-                            console.log("Draw!")
-                        }
+                    else if (computerChoice == "scissors") {
+                        results.textContent ="You win! Rock beats Scissors.";
+                        humanScore++;
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
                     }
                     else {
-                        if (computerChoice == "rock") {
-                            console.log("You lose! Rock beats Scissors.")
-                            computerScore++;
-                        }
-                        else if (computerChoice == "paper") {
-                            console.log("You win! Scissors beats Paper.")
-                            humanScore++;
-                        }
-                        else {
-                            console.log("Draw!")
-                        }
+                        results.textContent ="Draw!";
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
+                    }
+                }
+                else if(humanChoice == "paper") {
+                    if (computerChoice == "scissors") {
+                        results.textContent ="You lose! Scissors beats Paper.";
+                        computerScore++;
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
+                    }
+                    else if (computerChoice == "rock") {
+                        results.textContent ="You win! Paper beats Rock.";
+                        humanScore++;
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
+                    }
+                    else {
+                        results.textContent ="Draw!";
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
+                    }
+                }
+                else {
+                    if (computerChoice == "rock") {
+                        results.textContent ="You lose! Rock beats Scissors.";
+                        computerScore++;
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
+                    }
+                    else if (computerChoice == "paper") {
+                        results.textContent ="You win! Scissors beats Paper.";
+                        humanScore++;
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
+                    }
+                    else {
+                        results.textContent ="Draw!";
+                        userScores.textContent = humanScore;
+                        compScores.textContent = computerScore;
                     }
                 }
 
-            let humanScore = 0
-            let computerScore = 0
+                    if (humanScore === 5) {
+                    buttons.forEach((button) => {
+                        button.style.display = "none";
+                    });
+                    results.textContent = "YOU WON THE GAME!";
+                    restart.style.visibility = "visible"; 
+                    
 
-            
-            
-        
-            // while (counter!=5) {
-            //     let humanSelection = getHumanChoice()
-            //     let computerSelection = getComputerChoice()
-            //     playRound(humanSelection, computerSelection)
-            //     counter++;
-            // }
-
-
-            if (humanScore>computerScore) {
-                console.log("YOU WON!")
-                console.log("Your score: "+humanScore)                   
-                console.log("Computer score: "+computerScore)
-
+                }
+                else if (computerScore === 5) {
+                    buttons.forEach((button) => {
+                        button.style.display = "none";
+                    });
+                    
+                    results.textContent = "YOU LOST THE GAME!";
+                    restart.style.visibility = "visible"; 
+                }
+                
             }
-            else if (humanScore<computerScore) {
-                console.log("YOU LOST!")
-                console.log("Your score: "+humanScore)                   
-                console.log("Computer score: "+computerScore)
-            }
-            else {
-                console.log("DRAW!")
-                console.log("Your score: "+humanScore)                   
-                console.log("Computer score: "+computerScore)
-            }
-        }
-        
-        let counter = 0;
+
+        let humanScore = 0;
+        let computerScore = 0;
+        const buttons = document.querySelectorAll(".choiceButton");
+        const results = document.querySelector("#resultDiv");
+        const userScores = document.querySelector("#userScore");
+        const compScores = document.querySelector("#computerScore");
+        const restart = document.querySelector("#againButton");
+        restart.addEventListener("click", playGame);
+        buttons.forEach((button) => {
+            button.addEventListener("click", () => {
+                playRound(button.value, getComputerChoice());});
+            });
         playGame()
         
       

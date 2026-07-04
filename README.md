@@ -1,1 +1,1 @@
-This is the first javascript foundation project. It is from scratch and will be about a rock paper scissor game
+This is from the first javascript foundation project, the rock paper scissors game. This activity will use DOM methods and events.
